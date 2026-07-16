@@ -1,10 +1,23 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowDown, ArrowRight, Check, Leaf, MapPin, Phone, ShieldCheck, UsersRound } from "lucide-react";
+import { ArrowRight, Check, Leaf, MapPin, Phone, ShieldCheck, UsersRound } from "lucide-react";
 import { HomeQuoteForm } from "@/components/HomeQuoteForm";
 import { services, team } from "@/lib/data";
 
 const credentials = ["Seit 1978", "Meisterbetrieb", "Regional im Saarland", "Persönliche Ansprechpartner"];
+
+const featuredServiceSlugs = [
+  "buero-unterhaltsreinigung",
+  "glas-fensterreinigung",
+  "industriereinigung",
+  "sonderreinigung",
+  "bauendreinigung",
+  "kehr-winterdienst",
+];
+
+const featuredServices = featuredServiceSlugs
+  .map((slug) => services.find((service) => service.slug === slug))
+  .filter((service): service is (typeof services)[number] => Boolean(service));
 
 export default function Home() {
   return (
@@ -17,7 +30,7 @@ export default function Home() {
             <p>Kompetent, zuverlässig und gründlich: professionelle Büro- und Gebäudereinigung durch einen regionalen Meisterbetrieb.</p>
             <div className="v2-actions">
               <Link href="/angebot-anfordern" className="v2-button v2-button-green">Angebot anfordern <ArrowRight size={18} /></Link>
-              <Link href="/leistungen" className="v2-button v2-button-line">Leistungen ansehen <ArrowDown size={18} /></Link>
+              <Link href="/leistungen" className="v2-button v2-button-line">Leistungen ansehen <ArrowRight size={18} /></Link>
             </div>
           </div>
           <div className="v2-hero-media">
@@ -40,14 +53,22 @@ export default function Home() {
           <p className="v2-section-lead">Von der regelmäßigen Unterhaltsreinigung bis zum Spezialeinsatz: proper verbindet handwerkliche Kompetenz mit persönlicher Betreuung.</p>
         </div>
         <div className="v2-shell v2-services">
-          {services.map((service, index) => (
-            <Link href={`/leistungen/${service.slug}`} className={index === 2 ? "v2-service v2-service-feature" : "v2-service"} key={service.slug}>
-              <span className="v2-service-number">{String(index + 1).padStart(2, "0")}</span>
-              <div className="v2-service-copy"><h3>{service.title}</h3><p>{service.short}</p></div>
-              {index === 2 && <div className="v2-service-image"><Image src={service.image} alt="Büro- und Unterhaltsreinigung" fill sizes="(max-width: 800px) 100vw, 42vw" /></div>}
-              <ArrowRight size={21} />
+          {featuredServices.map((service, index) => (
+            <Link href={`/leistungen/${service.slug}`} className="v2-service-card" key={service.slug}>
+              <div className="v2-service-card-image">
+                <Image src={service.image} alt={service.title} fill sizes="(max-width: 800px) 100vw, (max-width: 1120px) 50vw, 33vw" />
+              </div>
+              <div className="v2-service-card-body">
+                <span className="v2-service-number">{String(index + 1).padStart(2, "0")}</span>
+                <h3>{service.title}</h3>
+                <p>{service.short}</p>
+                <ArrowRight size={21} aria-hidden />
+              </div>
             </Link>
           ))}
+        </div>
+        <div className="v2-shell v2-services-action">
+          <Link href="/leistungen" className="v2-button v2-button-navy">Alle Leistungen ansehen <ArrowRight size={18} /></Link>
         </div>
       </section>
 
@@ -123,7 +144,12 @@ export default function Home() {
 
       <section className="v2-section v2-area">
         <div className="v2-shell v2-area-grid">
-          <div className="v2-map"><Image src="/assets/saarland.png" alt="Karte des Saarlands" fill sizes="(max-width: 800px) 100vw, 45vw" /></div>
+          <div className="v2-map">
+            <Image src="/assets/saarland.png" alt="Karte des Saarlands" fill sizes="(max-width: 800px) 100vw, 45vw" />
+            <div className="v2-map-markers" aria-hidden="true">
+              {Array.from({ length: 6 }, (_, index) => <span key={index} />)}
+            </div>
+          </div>
           <div><div className="v2-section-index">06 / Einsatzgebiet</div><span className="v2-overline dark">Nähe, die zählt</span><h2>Im Saarland schnell vor Ort.</h2><p>proper ist regional organisiert und betreut gewerbliche sowie institutionelle Objekte im gesamten Saarland.</p><div className="v2-places"><span>Saarbrücken</span><span>Saarlouis</span><span>Neunkirchen</span><span>Homburg</span><span>St. Ingbert</span><span>Völklingen</span></div><Link href="/einsatzgebiete" className="v2-button v2-button-navy">Einsatzgebiet ansehen <ArrowRight size={18} /></Link></div>
         </div>
       </section>
