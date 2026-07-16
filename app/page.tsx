@@ -21,7 +21,7 @@ export default function Home() {
             </div>
           </div>
           <div className="v2-hero-media">
-            <Image src="/assets/proper-team-hero.webp" alt="Team der proper Gebäudereinigung am Firmenfahrzeug" fill priority sizes="(max-width: 800px) 100vw, 56vw" />
+            <Image src="/assets/team-hero.jpg" alt="Reinigungsteam von proper bei der Arbeit" fill priority sizes="(max-width: 800px) 100vw, 56vw" />
             <div className="v2-hero-caption"><span>01</span><p>Büro- und Gebäudereinigung<br />im gesamten Saarland</p></div>
           </div>
         </div>
@@ -53,7 +53,7 @@ export default function Home() {
 
       <section className="v2-section v2-proof">
         <div className="v2-shell v2-proof-grid">
-          <div className="v2-proof-image"><Image src="/assets/proper-office-team.webp" alt="Mitarbeiterinnen von proper vor einem Firmenfahrzeug" fill sizes="(max-width: 800px) 100vw, 46vw" /></div>
+          <div className="v2-proof-image"><Image src="/assets/objektleitung.jpg" alt="Mitarbeiterinnen von proper am Firmenfahrzeug" fill sizes="(max-width: 800px) 100vw, 46vw" /></div>
           <div className="v2-proof-copy">
             <div className="v2-section-index light">02 / Warum proper</div>
             <span className="v2-overline">Regional. Qualifiziert. Persönlich.</span>
@@ -87,10 +87,28 @@ export default function Home() {
         </div>
       </section>
 
+      <section className="v2-section v2-history">
+        <div className="v2-shell v2-history-grid">
+          <div className="v2-history-image"><Image src="/assets/norbert-michael.png" alt="Norbert Eppers und Michael Eppers" fill sizes="(max-width: 800px) 100vw, 46vw" /></div>
+          <div className="v2-history-copy">
+            <div className="v2-section-index">04 / Unternehmensgeschichte</div>
+            <span className="v2-overline dark">Familienunternehmen im Saarland</span>
+            <h2>Familientradition seit 1978.</h2>
+            <p>proper verbindet die Erfahrung eines gewachsenen Familienunternehmens mit der fachlichen Kompetenz eines modernen Meisterbetriebs.</p>
+            <ul>
+              <li><span>01</span><strong>Seit 1978 im Saarland</strong></li>
+              <li><span>02</span><strong>Geschäftsführung Michael Eppers</strong></li>
+              <li><span>03</span><strong>Handwerkliche Qualifikation im Team</strong></li>
+            </ul>
+            <Link href="/unternehmensgeschichte" className="v2-text-link">Unternehmensgeschichte entdecken <ArrowRight size={18} /></Link>
+          </div>
+        </div>
+      </section>
+
       <section className="v2-section v2-team">
         <div className="v2-shell">
           <div className="v2-team-head">
-            <div><div className="v2-section-index">04 / Ansprechpartner</div><h2>Persönlich für Sie da.</h2></div>
+            <div><div className="v2-section-index">05 / Ansprechpartner</div><h2>Persönlich für Sie da.</h2></div>
             <p>Kompetenz hat bei proper einen Namen und ein Gesicht. Unser Team verbindet Fachwissen mit direkter Erreichbarkeit.</p>
           </div>
           <div className="v2-team-grid">
@@ -106,13 +124,13 @@ export default function Home() {
       <section className="v2-section v2-area">
         <div className="v2-shell v2-area-grid">
           <div className="v2-map"><Image src="/assets/saarland.png" alt="Karte des Saarlands" fill sizes="(max-width: 800px) 100vw, 45vw" /></div>
-          <div><div className="v2-section-index">05 / Einsatzgebiet</div><span className="v2-overline dark">Nähe, die zählt</span><h2>Im Saarland schnell vor Ort.</h2><p>proper ist regional organisiert und betreut gewerbliche sowie institutionelle Objekte im gesamten Saarland.</p><div className="v2-places"><span>Saarbrücken</span><span>Saarlouis</span><span>Neunkirchen</span><span>Homburg</span><span>St. Ingbert</span><span>Völklingen</span></div><Link href="/einsatzgebiete" className="v2-button v2-button-navy">Einsatzgebiet ansehen <ArrowRight size={18} /></Link></div>
+          <div><div className="v2-section-index">06 / Einsatzgebiet</div><span className="v2-overline dark">Nähe, die zählt</span><h2>Im Saarland schnell vor Ort.</h2><p>proper ist regional organisiert und betreut gewerbliche sowie institutionelle Objekte im gesamten Saarland.</p><div className="v2-places"><span>Saarbrücken</span><span>Saarlouis</span><span>Neunkirchen</span><span>Homburg</span><span>St. Ingbert</span><span>Völklingen</span></div><Link href="/einsatzgebiete" className="v2-button v2-button-navy">Einsatzgebiet ansehen <ArrowRight size={18} /></Link></div>
         </div>
       </section>
 
       <section className="v2-section v2-quote" id="angebot">
         <div className="v2-shell v2-quote-grid">
-          <div><div className="v2-section-index light">06 / Angebotsanfrage</div><span className="v2-overline">Der nächste Schritt</span><h2>Erzählen Sie uns von Ihrem Objekt.</h2><p>Mit einigen Angaben können wir Ihre Anfrage gezielt einordnen. Ein belastbares Angebot entsteht nach persönlicher Prüfung.</p><ul><li><Check size={17} /> Unverbindliche Anfrage</li><li><Check size={17} /> Persönliche Rückmeldung</li><li><Check size={17} /> Keine automatische Preisberechnung</li></ul><a className="v2-phone" href="tel:+49681709490"><Phone size={20} /><span>Oder direkt anrufen<strong>0681 70 94 90</strong></span></a></div>
+          <div><div className="v2-section-index light">07 / Angebotsanfrage</div><span className="v2-overline">Der nächste Schritt</span><h2>Erzählen Sie uns von Ihrem Objekt.</h2><p>Mit einigen Angaben können wir Ihre Anfrage gezielt einordnen. Ein belastbares Angebot entsteht nach persönlicher Prüfung.</p><ul><li><Check size={17} /> Unverbindliche Anfrage</li><li><Check size={17} /> Persönliche Rückmeldung</li><li><Check size={17} /> Keine automatische Preisberechnung</li></ul><a className="v2-phone" href="tel:+49681709490"><Phone size={20} /><span>Oder direkt anrufen<strong>0681 70 94 90</strong></span></a></div>
           <HomeQuoteForm />
         </div>
       </section>
