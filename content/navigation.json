@@ -1,0 +1,11 @@
+{
+  "primary": [
+    { "label": "Leistungen", "href": "/leistungen" },
+    { "label": "Qualität", "href": "/qualitaet" },
+    { "label": "Unternehmen", "href": "/unternehmen" },
+    { "label": "Einsatzgebiete", "href": "/einsatzgebiete" },
+    { "label": "Karriere", "href": "/karriere" },
+    { "label": "Kontakt", "href": "/kontakt" }
+  ],
+  "primaryCta": { "label": "Angebot anfordern", "href": "/angebot-anfordern" }
+}

@@ -1,0 +1,13 @@
+{
+  "legalName": "proper Gebäudereinigung GmbH",
+  "slogan": "wir machen sauber",
+  "founded": 1978,
+  "address": { "street": "Theresienstraße 5", "postalCode": "66128", "city": "Saarbrücken-Gersweiler", "country": "DE" },
+  "telephone": "+49 681 70 94 90",
+  "fax": "+49 681 70 94 921",
+  "email": "info@proper.de",
+  "managingDirector": "Michael Eppers",
+  "registerCourt": "Amtsgericht Saarbrücken",
+  "registerNumber": "HRB 7385",
+  "vatId": "DE138109280"
+}

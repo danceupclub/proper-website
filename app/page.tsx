@@ -1,0 +1,121 @@
+import Image from "next/image";
+import Link from "next/link";
+import { ArrowDown, ArrowRight, Check, Leaf, MapPin, Phone, ShieldCheck, UsersRound } from "lucide-react";
+import { HomeQuoteForm } from "@/components/HomeQuoteForm";
+import { services, team } from "@/lib/data";
+
+const credentials = ["Seit 1978", "Meisterbetrieb", "Regional im Saarland", "Persönliche Ansprechpartner"];
+
+export default function Home() {
+  return (
+    <main id="main" className="v2-home">
+      <section className="v2-hero" aria-labelledby="v2-hero-title">
+        <div className="v2-hero-grid">
+          <div className="v2-hero-copy">
+            <span className="v2-overline">proper Gebäudereinigung · Saarland</span>
+            <h1 id="v2-hero-title">Wir machen<br /><em>sauber.</em></h1>
+            <p>Kompetent, zuverlässig und gründlich: professionelle Büro- und Gebäudereinigung durch einen regionalen Meisterbetrieb.</p>
+            <div className="v2-actions">
+              <Link href="/angebot-anfordern" className="v2-button v2-button-green">Angebot anfordern <ArrowRight size={18} /></Link>
+              <Link href="/leistungen" className="v2-button v2-button-line">Leistungen ansehen <ArrowDown size={18} /></Link>
+            </div>
+          </div>
+          <div className="v2-hero-media">
+            <Image src="/assets/proper-team-hero.webp" alt="Team der proper Gebäudereinigung am Firmenfahrzeug" fill priority sizes="(max-width: 800px) 100vw, 56vw" />
+            <div className="v2-hero-caption"><span>01</span><p>Büro- und Gebäudereinigung<br />im gesamten Saarland</p></div>
+          </div>
+        </div>
+        <div className="v2-credential-strip" aria-label="Unternehmensmerkmale">
+          {credentials.map((item, index) => <div key={item}><span>0{index + 1}</span><strong>{item}</strong></div>)}
+        </div>
+      </section>
+
+      <section className="v2-section v2-intro">
+        <div className="v2-shell v2-intro-grid">
+          <div className="v2-section-index">01 / Leistungen</div>
+          <div className="v2-section-title">
+            <span className="v2-overline dark">Professionelle Gebäudedienstleistungen</span>
+            <h2>Sauberkeit ist kein Standardpaket.</h2>
+          </div>
+          <p className="v2-section-lead">Von der regelmäßigen Unterhaltsreinigung bis zum Spezialeinsatz: proper verbindet handwerkliche Kompetenz mit persönlicher Betreuung.</p>
+        </div>
+        <div className="v2-shell v2-services">
+          {services.map((service, index) => (
+            <Link href={`/leistungen/${service.slug}`} className={index === 2 ? "v2-service v2-service-feature" : "v2-service"} key={service.slug}>
+              <span className="v2-service-number">{String(index + 1).padStart(2, "0")}</span>
+              <div className="v2-service-copy"><h3>{service.title}</h3><p>{service.short}</p></div>
+              {index === 2 && <div className="v2-service-image"><Image src={service.image} alt="Büro- und Unterhaltsreinigung" fill sizes="(max-width: 800px) 100vw, 42vw" /></div>}
+              <ArrowRight size={21} />
+            </Link>
+          ))}
+        </div>
+      </section>
+
+      <section className="v2-section v2-proof">
+        <div className="v2-shell v2-proof-grid">
+          <div className="v2-proof-image"><Image src="/assets/proper-office-team.webp" alt="Mitarbeiterinnen von proper vor einem Firmenfahrzeug" fill sizes="(max-width: 800px) 100vw, 46vw" /></div>
+          <div className="v2-proof-copy">
+            <div className="v2-section-index light">02 / Warum proper</div>
+            <span className="v2-overline">Regional. Qualifiziert. Persönlich.</span>
+            <h2>Ein Partner, der Verantwortung sichtbar macht.</h2>
+            <div className="v2-proof-list">
+              <article><MapPin /><div><h3>Im Saarland verwurzelt</h3><p>Kurze Wege und persönliche Ansprechpartner aus der Region.</p></div></article>
+              <article><ShieldCheck /><div><h3>Handwerkliche Kompetenz</h3><p>Gebäudereinigermeister und staatlich geprüfte Desinfektoren im Team.</p></div></article>
+              <article><UsersRound /><div><h3>Direkte Zusammenarbeit</h3><p>Klare Zuständigkeiten und persönliche Betreuung für Ihr Objekt.</p></div></article>
+              <article><Leaf /><div><h3>Bewusster Umgang</h3><p>Materialgerechte Reinigung und sorgfältiger Einsatz von Ressourcen.</p></div></article>
+            </div>
+            <Link href="/unternehmen" className="v2-text-link">Das Unternehmen kennenlernen <ArrowRight size={18} /></Link>
+          </div>
+        </div>
+      </section>
+
+      <section className="v2-section v2-quality">
+        <div className="v2-shell v2-quality-grid">
+          <div className="v2-quality-copy">
+            <div className="v2-section-index">03 / Qualität</div>
+            <span className="v2-overline dark">Nachvollziehbare Abläufe</span>
+            <h2>Qualität beginnt mit einer klaren Vereinbarung.</h2>
+            <p>Objekt, Nutzung und Anforderungen bilden die Grundlage. Von dort führen Planung, Ausführung und Kontrolle zu einem verlässlichen Prozess.</p>
+            <ol>
+              <li><span>01</span><div><strong>Verstehen</strong><small>Objekt und Anforderungen erfassen</small></div></li>
+              <li><span>02</span><div><strong>Planen</strong><small>Leistungen und Zuständigkeiten festlegen</small></div></li>
+              <li><span>03</span><div><strong>Prüfen</strong><small>Ergebnisse nachvollziehbar begleiten</small></div></li>
+            </ol>
+            <Link href="/qualitaet" className="v2-text-link">Mehr über Qualität <ArrowRight size={18} /></Link>
+          </div>
+          <div className="v2-quality-image"><Image src="/assets/qualitaets-app.webp" alt="Digitale Darstellung des proper Qualitätsmanagements" fill sizes="(max-width: 800px) 100vw, 52vw" /></div>
+        </div>
+      </section>
+
+      <section className="v2-section v2-team">
+        <div className="v2-shell">
+          <div className="v2-team-head">
+            <div><div className="v2-section-index">04 / Ansprechpartner</div><h2>Persönlich für Sie da.</h2></div>
+            <p>Kompetenz hat bei proper einen Namen und ein Gesicht. Unser Team verbindet Fachwissen mit direkter Erreichbarkeit.</p>
+          </div>
+          <div className="v2-team-grid">
+            {team.map((person, index) => <article key={person.name}>
+              <div className="v2-person-image"><Image src={person.image} alt={person.name} fill sizes="(max-width: 600px) 100vw, 25vw" /></div>
+              <span>0{index + 1}</span><h3>{person.name}</h3><p>{person.role}</p><small>{person.qualifications}</small>
+            </article>)}
+          </div>
+          <Link href="/ansprechpartner" className="v2-text-link">Alle Ansprechpartner <ArrowRight size={18} /></Link>
+        </div>
+      </section>
+
+      <section className="v2-section v2-area">
+        <div className="v2-shell v2-area-grid">
+          <div className="v2-map"><Image src="/assets/saarland.png" alt="Karte des Saarlands" fill sizes="(max-width: 800px) 100vw, 45vw" /></div>
+          <div><div className="v2-section-index">05 / Einsatzgebiet</div><span className="v2-overline dark">Nähe, die zählt</span><h2>Im Saarland schnell vor Ort.</h2><p>proper ist regional organisiert und betreut gewerbliche sowie institutionelle Objekte im gesamten Saarland.</p><div className="v2-places"><span>Saarbrücken</span><span>Saarlouis</span><span>Neunkirchen</span><span>Homburg</span><span>St. Ingbert</span><span>Völklingen</span></div><Link href="/einsatzgebiete" className="v2-button v2-button-navy">Einsatzgebiet ansehen <ArrowRight size={18} /></Link></div>
+        </div>
+      </section>
+
+      <section className="v2-section v2-quote" id="angebot">
+        <div className="v2-shell v2-quote-grid">
+          <div><div className="v2-section-index light">06 / Angebotsanfrage</div><span className="v2-overline">Der nächste Schritt</span><h2>Erzählen Sie uns von Ihrem Objekt.</h2><p>Mit einigen Angaben können wir Ihre Anfrage gezielt einordnen. Ein belastbares Angebot entsteht nach persönlicher Prüfung.</p><ul><li><Check size={17} /> Unverbindliche Anfrage</li><li><Check size={17} /> Persönliche Rückmeldung</li><li><Check size={17} /> Keine automatische Preisberechnung</li></ul><a className="v2-phone" href="tel:+49681709490"><Phone size={20} /><span>Oder direkt anrufen<strong>0681 70 94 90</strong></span></a></div>
+          <HomeQuoteForm />
+        </div>
+      </section>
+    </main>
+  );
+}

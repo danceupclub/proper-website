@@ -1,0 +1,8 @@
+{
+  "title": "Karriere bei proper",
+  "vacancyStatus": "[VACANCY STATUS TO BE CONFIRMED]",
+  "roles": [
+    { "slug": "reinigungskraft", "title": "Reinigungskraft (m/w/d)", "location": "Saarland", "employment": ["Teilzeit", "Minijob"] },
+    { "slug": "bereichsleitung", "title": "Bereichsleitung (m/w/d)", "location": "Saarland", "employment": ["Vollzeit"] }
+  ]
+}

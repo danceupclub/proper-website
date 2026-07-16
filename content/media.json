@@ -1,0 +1,9 @@
+{
+  "policy": "Use supplied proper media without visual alteration.",
+  "hero": "/assets/proper-team-hero.webp",
+  "officeTeam": "/assets/proper-office-team.webp",
+  "qualitySoftware": "/assets/qualitaets-app.webp",
+  "history": "/assets/norbert-michael.png",
+  "map": "/assets/saarland.png",
+  "team": ["/assets/michael.jpg", "/assets/nina.jpg", "/assets/dirk.jpg", "/assets/christina.jpg"]
+}
