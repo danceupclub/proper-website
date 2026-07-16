@@ -1,0 +1,17 @@
+# dependencies
+node_modules/
+
+# Next.js build output
+.next/
+out/
+
+# Vercel project metadata
+.vercel/
+
+# local environment files
+.env*
+!.env.example
+
+# operating system and logs
+.DS_Store
+*.log
