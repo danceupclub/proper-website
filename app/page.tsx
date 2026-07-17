@@ -6,6 +6,10 @@ import { services, team } from "@/lib/data";
 
 const credentials = ["Seit 1978", "Meisterbetrieb", "Regional im Saarland", "Persönliche Ansprechpartner"];
 
+const trustPoints = [["45+", "Jahre Erfahrung"], ["98 %", "Kundenzufriedenheit"], ["Meisterbetrieb", "im Gebäudereiniger-Handwerk"], ["Geprüfte", "Desinfektoren"], ["Keine", "Nachunternehmer"]];
+const trustBadges = [["/assets/badge-hwk.jpg", "Mitglied Handwerkskammer des Saarlandes"], ["/assets/badge-qualitaet.jpg", "Qualitätsverbund Gebäudedienste"], ["/assets/badge-meister.jpg", "Meisterbetrieb Gebäudereiniger-Handwerk"], ["/assets/badge-verband.jpg", "Mitglied Die Gebäudedienstleister"]];
+const mapCities = [["Saarbrücken", "saarbruecken"], ["Saarlouis", "saarlouis"], ["Neunkirchen", "neunkirchen"], ["Homburg", "homburg"], ["St. Ingbert", "st-ingbert"], ["Völklingen", "voelklingen"]] as const;
+
 const featuredServiceSlugs = [
   "buero-unterhaltsreinigung",
   "glas-fensterreinigung",
@@ -40,6 +44,14 @@ export default function Home() {
         </div>
         <div className="v2-credential-strip" aria-label="Unternehmensmerkmale">
           {credentials.map((item, index) => <div key={item}><span>0{index + 1}</span><strong>{item}</strong></div>)}
+        </div>
+      </section>
+
+      <section className="v2-trust" aria-labelledby="v2-trust-title">
+        <div className="v2-shell">
+          <div className="v2-trust-head"><span className="v2-overline dark">Vertrauen &amp; Qualität</span><h2 id="v2-trust-title">Erfahrung, Qualität und Verantwortung.</h2></div>
+          <div className="v2-trust-grid">{trustPoints.map(([value, label]) => <article className="v2-trust-card" key={label}><strong>{value}</strong><span>{label}</span></article>)}</div>
+          <div className="v2-trust-badges"><p>Mitgliedschaften &amp; Qualitätsnachweise</p><div>{trustBadges.map(([src, alt]) => <Image key={src} src={src} alt={alt} width={210} height={72} />)}</div></div>
         </div>
       </section>
 
@@ -149,7 +161,7 @@ export default function Home() {
           <div className="v2-map">
             <Image src="/assets/saarland.png" alt="Karte des Saarlands" fill sizes="(max-width: 800px) 100vw, 45vw" />
             <div className="v2-map-markers" aria-hidden="true">
-              {Array.from({ length: 6 }, (_, index) => <span key={index} />)}
+              {mapCities.map(([name, className]) => <span className={`v2-map-marker ${className}`} key={name}><i /><b>{name}</b></span>)}
             </div>
           </div>
           <div><div className="v2-section-index">06 / Einsatzgebiet</div><span className="v2-overline dark">Nähe, die zählt</span><h2>Im Saarland schnell vor Ort.</h2><p>proper ist regional organisiert und betreut gewerbliche sowie institutionelle Objekte im gesamten Saarland.</p><div className="v2-places"><span>Saarbrücken</span><span>Saarlouis</span><span>Neunkirchen</span><span>Homburg</span><span>St. Ingbert</span><span>Völklingen</span></div><Link href="/einsatzgebiete" className="v2-button v2-button-navy">Einsatzgebiet ansehen <ArrowRight size={18} /></Link></div>
