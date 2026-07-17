@@ -104,7 +104,9 @@ export default function Home() {
             </ol>
             <Link href="/qualitaet" className="v2-text-link">Mehr über Qualität <ArrowRight size={18} /></Link>
           </div>
-          <div className="v2-quality-image"><Image src="/assets/qualitaets-app.webp" alt="Digitale Darstellung des proper Qualitätsmanagements" fill sizes="(max-width: 800px) 100vw, 52vw" /></div>
+          <div className="v2-quality-image">
+            <Image src="/assets/892b0442-bdb8-4e8c-af03-1d932173497c.png" alt="Mitarbeiter von proper bei der digitalen Qualitätskontrolle mit einem Tablet" fill sizes="(max-width: 800px) calc(100vw - 40px), 52vw" />
+          </div>
         </div>
       </section>
 

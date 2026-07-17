@@ -766,7 +766,7 @@ h3 { font-size: 1.25rem; font-weight: 720; }
 .v2-proof .v2-text-link { color: #c3e8b1; }
 
 .v2-quality { background: white; }
-.v2-quality-grid { display: grid; grid-template-columns: 1.05fr .95fr; gap: 86px; align-items: center; }
+.v2-quality-grid { display: grid; grid-template-columns: .94fr 1.06fr; gap: 76px; align-items: center; }
 .v2-quality-copy h2 { margin: 22px 0 28px; font-size: clamp(3rem, 4.6vw, 5.2rem); line-height: 1; }
 .v2-quality-copy > p { color: #5f6c78; }
 .v2-quality-copy ol { margin: 32px 0; padding: 0; list-style: none; border-top: 1px solid var(--v2-line); }
@@ -776,8 +776,8 @@ h3 { font-size: 1.25rem; font-weight: 720; }
 .v2-quality-copy li strong { color: var(--v2-navy); font-size: 1.02rem; }
 .v2-quality-copy li small { color: #65727e; }
 .v2-quality-copy .v2-text-link { min-height: 52px; font-size: 14px; }
-.v2-quality-image { position: relative; min-height: 470px; overflow: hidden; background: #e9eef1; }
-.v2-quality-image img { object-fit: contain; padding: 10%; }
+.v2-quality-image { position: relative; min-height: 590px; overflow: hidden; background: #dfe7eb; box-shadow: 0 28px 64px rgba(8,39,70,.14); }
+.v2-quality-image img { object-fit: cover; object-position: 64% 50%; }
 
 .v2-history { background: white; }
 .v2-history-grid { display: grid; grid-template-columns: .92fr 1.08fr; gap: 100px; align-items: center; }
@@ -893,7 +893,7 @@ h3 { font-size: 1.25rem; font-weight: 720; }
   .v2-proof-image { min-height: 520px; }
   .v2-proof-copy .v2-section-index { margin-bottom: 30px; }
   .v2-quality-grid { gap: 52px; }
-  .v2-quality-image { min-height: 390px; order: initial; }
+  .v2-quality-image { min-height: 500px; order: initial; }
   .v2-history-image { min-height: 490px; }
   .v2-area-grid { gap: 55px; }
   .v2-map { min-height: 430px; }
@@ -916,6 +916,7 @@ h3 { font-size: 1.25rem; font-weight: 720; }
   .v2-service-card { min-height: 0; grid-template-rows: 220px auto; }
   .v2-services-action { justify-content: stretch; }
   .v2-proof-image { min-height: 400px; }
+  .v2-quality-image { min-height: 420px; }
   .v2-history-image { min-height: 380px; }
   .v2-team-grid { grid-template-columns: 1fr; }
   .v2-map { min-height: 330px; }
